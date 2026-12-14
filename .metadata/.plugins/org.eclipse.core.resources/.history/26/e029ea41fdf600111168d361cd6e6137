@@ -1,0 +1,31 @@
+package com.jofre.rabbitmq;
+
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.DirectExchange;
+import org.springframework.amqp.core.Queue;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+@Configuration
+public class RabbitMQConfig {
+	public static final String NOME_EXCHANGE = "exchange.fanout";
+    public static final String NOME_FILA = "fila.teste";
+   // public static final String CHAVE_ROTEAMENTO = "minha.outrarota";
+
+    @Bean
+    public DirectExchange directExchange() {
+        return new DirectExchange(NOME_EXCHANGE);
+    }
+
+    @Bean
+    public Queue fila() {
+        return new Queue(NOME_FILA, true);
+    }
+
+    @Bean
+    public Binding binding(Queue fila, DirectExchange exchange) {
+        return BindingBuilder.bind(fila).to(exchange);//.with(CHAVE_ROTEAMENTO);
+    }
+}

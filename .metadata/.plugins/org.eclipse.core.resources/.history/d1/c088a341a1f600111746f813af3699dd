@@ -1,0 +1,5 @@
+package com.jofre.rabbitmq;
+
+public class Produtor {
+
+}

@@ -1,0 +1,17 @@
+package com.jofre.rabbitmq;
+
+import org.springframework.amqp.core.Queue;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class RabbitMQConfig {
+
+    public static final String NOME_FILA = "fila.teste";
+
+    @Bean
+    public Queue fila() {
+        // true indica que a fila é durável (sobrevive a reinicializações do broker)
+        return new Queue(NOME_FILA, true);
+    }
+}

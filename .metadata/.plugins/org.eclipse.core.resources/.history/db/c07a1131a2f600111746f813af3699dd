@@ -1,0 +1,22 @@
+package com.jofre.rabbitmq;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProjetoRabbitMqApplication implements CommandLineRunner {
+
+    @Autowired
+    private Produtor produtor;
+
+    public static void main(String[] args) {
+        SpringApplication.run(ProjetoRabbitmqApplication.class, args);
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        produtor.enviarMensagem("Olá RabbitMQ com Spring Boot e Java 8!");
+    }
+}
