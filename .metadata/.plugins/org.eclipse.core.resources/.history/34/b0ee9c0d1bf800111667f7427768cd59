@@ -1,0 +1,28 @@
+spring.application.name=ProjetoRabbitMQ
+server.port=8080
+
+# Broker local.
+#spring.rabbitmq.host=localhost
+#spring.rabbitmq.port=5672
+#spring.rabbitmq.username=guest
+#spring.rabbitmq.password=guest
+#spring.rabbitmq.virtual-host=/
+#spring.rabbitmq.connection-timeout=10000
+
+
+# Broker local.
+spring.rabbitmq.host=https://jaragua-01.lmq.cloudamqp.com
+spring.rabbitmq.port=5672
+spring.rabbitmq.username=bjnuffmq,
+spring.rabbitmq.password=gj-YQIiEXyfxQxjsZtiYDKeXIT8ppUq7
+spring.rabbitmq.virtual-host=/
+spring.rabbitmq.connection-timeout=10000
+
+
+spring.jackson.serialization.write-dates-as-timestamps=false
+
+server.error.include-message=never
+server.error.include-binding-errors=never
+server.error.include-stacktrace=never
+
+logging.level.com.jofre.rabbitmq=INFO

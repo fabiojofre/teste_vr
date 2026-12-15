@@ -1,5 +1,6 @@
 package com.jofre.client.model;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class PedidoAcompanhamento {
@@ -7,15 +8,17 @@ public class PedidoAcompanhamento {
     public static final String STATUS_AGUARDANDO = "ENVIADO, AGUARDANDO PROCESSO";
 
     private final UUID id;
-    private final String produto;
-    private final int quantidade;
+    private final LocalDateTime dataLancamento;
+    private final String loja;
+    private final String itens;
     private String status;
     private boolean finalizado;
 
-    public PedidoAcompanhamento(UUID id, String produto, int quantidade) {
+    public PedidoAcompanhamento(UUID id, LocalDateTime dataLancamento, String loja, String itens) {
         this.id = id;
-        this.produto = produto;
-        this.quantidade = quantidade;
+        this.dataLancamento = dataLancamento;
+        this.loja = loja;
+        this.itens = itens;
         this.status = STATUS_AGUARDANDO;
         this.finalizado = false;
     }
@@ -24,12 +27,16 @@ public class PedidoAcompanhamento {
         return id;
     }
 
-    public String getProduto() {
-        return produto;
+    public LocalDateTime getDataLancamento() {
+        return dataLancamento;
     }
 
-    public int getQuantidade() {
-        return quantidade;
+    public String getLoja() {
+        return loja;
+    }
+
+    public String getItens() {
+        return itens;
     }
 
     public String getStatus() {

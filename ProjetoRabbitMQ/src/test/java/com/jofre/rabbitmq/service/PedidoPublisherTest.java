@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -31,7 +32,7 @@ class PedidoPublisherTest {
     @Test
     void devePublicarPedidoNaFilaDeEntrada() {
         UUID id = UUID.fromString("11111111-1111-1111-1111-111111111111");
-        Pedido pedido = new Pedido(id, "Teclado", 2, LocalDateTime.of(2026, 12, 14, 18, 0));
+        Pedido pedido = new Pedido(id, "Teclado", new BigDecimal("2"), LocalDateTime.of(2026, 12, 14, 18, 0));
 
         pedidoPublisher.publicar(pedido);
 
@@ -43,7 +44,7 @@ class PedidoPublisherTest {
         assertEquals("pedidos.entrada.fabio", RabbitMQConfig.FILA_ENTRADA);
         assertEquals(id, publicado.getId());
         assertEquals("Teclado", publicado.getProduto());
-        assertEquals(2, publicado.getQuantidade());
+        assertEquals(0, new BigDecimal("2").compareTo(publicado.getQuantidade()));
         assertEquals(LocalDateTime.of(2026, 12, 14, 18, 0), publicado.getDataCriacao());
     }
 }

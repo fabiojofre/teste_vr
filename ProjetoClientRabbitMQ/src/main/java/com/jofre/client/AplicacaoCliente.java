@@ -22,8 +22,9 @@ public class AplicacaoCliente {
                 aplicarAparenciaDoSistema();
                 PedidoView view = new PedidoView();
                 PedidoHttpService service = new PedidoHttpService(URL_BACKEND);
-                new PedidoController(view, service);
+                PedidoController controller = new PedidoController(view, service);
                 view.exibir();
+                controller.iniciar();
             }
         });
     }

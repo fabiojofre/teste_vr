@@ -1,5 +1,6 @@
 package com.jofre.rabbitmq.service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.jofre.rabbitmq.dto.StatusConsultaResponse;
 import com.jofre.rabbitmq.exception.PedidoInvalidoException;
 import com.jofre.rabbitmq.exception.PedidoNaoEncontradoException;
+import com.jofre.rabbitmq.model.ItemPedido;
 import com.jofre.rabbitmq.model.Pedido;
 import com.jofre.rabbitmq.model.StatusProcessamento;
 import com.jofre.rabbitmq.repository.StatusPedidoRepository;
@@ -52,15 +54,17 @@ public class PedidoService {
         if (pedido.getProduto() != null) {
             pedido.setProduto(pedido.getProduto().trim());
         }
+        completarResumo(pedido);
 
         List<String> erros = new ArrayList<String>();
         if (pedido.getId() == null) {
             erros.add("O id do pedido é obrigatório.");
         }
+        validarItens(pedido, erros);
         if (pedido.getProduto() == null || pedido.getProduto().isEmpty()) {
             erros.add("O produto é obrigatório.");
         }
-        if (pedido.getQuantidade() <= 0) {
+        if (pedido.getQuantidade() == null || pedido.getQuantidade().compareTo(BigDecimal.ZERO) <= 0) {
             erros.add("A quantidade deve ser maior que zero.");
         }
         if (pedido.getDataCriacao() == null) {
@@ -68,6 +72,31 @@ public class PedidoService {
         }
         if (!erros.isEmpty()) {
             throw new PedidoInvalidoException(String.join(" ", erros));
+        }
+    }
+
+    private void completarResumo(Pedido pedido) {
+        if (pedido.getItens() == null || pedido.getItens().isEmpty()) {
+            return;
+        }
+        if (pedido.getProduto() == null || pedido.getProduto().trim().isEmpty()) {
+            pedido.setProduto(pedido.getItens().size() + " itens");
+        }
+        if (pedido.getQuantidade() == null || pedido.getQuantidade().compareTo(BigDecimal.ZERO) <= 0) {
+            pedido.setQuantidade(new BigDecimal(pedido.getItens().size()));
+        }
+    }
+
+    private void validarItens(Pedido pedido, List<String> erros) {
+        if (pedido.getItens() == null || pedido.getItens().isEmpty()) {
+            return;
+        }
+        for (ItemPedido item : pedido.getItens()) {
+            if (item == null || item.getDescricao() == null || item.getDescricao().trim().isEmpty()
+                    || item.getQuantidade() == null || item.getQuantidade().compareTo(BigDecimal.ZERO) <= 0) {
+                erros.add("Cada item precisa de descrição e quantidade maior que zero.");
+                return;
+            }
         }
     }
 }

@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -45,7 +46,7 @@ class PedidoServiceTest {
     @Test
     void naoDevePublicarPedidoComQuantidadeInvalida() {
         Pedido pedido = pedidoValido();
-        pedido.setQuantidade(0);
+        pedido.setQuantidade(BigDecimal.ZERO);
 
         assertThrows(PedidoInvalidoException.class, () -> pedidoService.receber(pedido));
         verify(pedidoPublisher, never()).publicar(any(Pedido.class));
@@ -62,6 +63,6 @@ class PedidoServiceTest {
     }
 
     private Pedido pedidoValido() {
-        return new Pedido(UUID.randomUUID(), "Mouse", 1, LocalDateTime.of(2026, 12, 14, 18, 30));
+        return new Pedido(UUID.randomUUID(), "Mouse", new BigDecimal("1"), LocalDateTime.of(2026, 12, 14, 18, 30));
     }
 }

@@ -1,6 +1,8 @@
 package com.jofre.client.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -10,13 +12,16 @@ public class Pedido {
 
     private UUID id;
     private String produto;
-    private int quantidade;
+    private BigDecimal quantidade;
     private LocalDateTime dataCriacao;
+    private Long idLoja;
+    private String loja;
+    private List<ItemPedido> itens;
 
     public Pedido() {
     }
 
-    public Pedido(UUID id, String produto, int quantidade, LocalDateTime dataCriacao) {
+    public Pedido(UUID id, String produto, BigDecimal quantidade, LocalDateTime dataCriacao) {
         this.id = id;
         this.produto = produto;
         this.quantidade = quantidade;
@@ -39,11 +44,11 @@ public class Pedido {
         this.produto = produto;
     }
 
-    public int getQuantidade() {
+    public BigDecimal getQuantidade() {
         return quantidade;
     }
 
-    public void setQuantidade(int quantidade) {
+    public void setQuantidade(BigDecimal quantidade) {
         this.quantidade = quantidade;
     }
 
@@ -53,5 +58,29 @@ public class Pedido {
 
     public void setDataCriacao(LocalDateTime dataCriacao) {
         this.dataCriacao = dataCriacao;
+    }
+
+    public Long getIdLoja() {
+        return idLoja;
+    }
+
+    public void setIdLoja(Long idLoja) {
+        this.idLoja = idLoja;
+    }
+
+    public String getLoja() {
+        return loja;
+    }
+
+    public void setLoja(String loja) {
+        this.loja = loja;
+    }
+
+    public List<ItemPedido> getItens() {
+        return itens;
+    }
+
+    public void setItens(List<ItemPedido> itens) {
+        this.itens = itens;
     }
 }
